@@ -993,8 +993,6 @@
         <img src="https://docroi.marketing/wp-content/uploads/2026/07/Logo_Negro_DoC_ROI.jpg" alt="DOC ROI" />
       </a>
       <div class="header-actions">
-        <a class="header-pill" href="#journey">Journey</a>
-        <a class="header-pill" id="headerTreatmentLink" href="#session">Treatment</a>
         <a class="header-pill download-presentation-link" href="https://docroi.marketing/wp-content/uploads/2026/08/Market_Strategy_Research_DOC_ROI_Presentation.pptx" target="_blank" rel="noopener noreferrer">Download Presentation</a>
         <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">
           <span class="hamburger-icon" aria-hidden="true"><i></i><i></i><i></i></span>
@@ -2393,7 +2391,7 @@
       $$('.drawer a').forEach(a=>a.addEventListener('click',()=>$('#drawer').classList.remove('open')));
       $$('.tab-btn').forEach(b=>b.addEventListener('click',()=>setTab(b.dataset.tab)));
       $('#startTreatment').addEventListener('click',()=>$('#journey').scrollIntoView({behavior:'smooth'}));
-      $('#headerTreatmentLink').addEventListener('click',e=>{e.preventDefault();setTab('treatment');$('#session').scrollIntoView({behavior:'smooth'})});
+      $('#headerTreatmentLink')?.addEventListener('click',e=>{e.preventDefault();setTab('treatment');$('#session').scrollIntoView({behavior:'smooth'})});
       $('#drawerTreatmentLink').addEventListener('click',e=>{e.preventDefault();setTab('treatment');$('#session').scrollIntoView({behavior:'smooth'});$('#drawer').classList.remove('open')});
       $('#startSessionTreatment').addEventListener('click',()=>setTab('treatment'));
       $('#backToLearn').addEventListener('click',()=>setTab('learn'));
@@ -3585,6 +3583,7 @@
         if(target.id==='startTreatment' || target.matches('a[href="#journey"]')){
           e.preventDefault();e.stopImmediatePropagation();
           landing('#journey');
+          document.getElementById('drawer')?.classList.remove('open');
           return;
         }
         if(target.id==='heroTreatmentBtn' || target.id==='headerTreatmentLink' || target.id==='drawerTreatmentLink' || target.id==='startSessionTreatment'){
@@ -3601,10 +3600,10 @@
           return;
         }
         if(target.matches('a[href="#diiip"]')){
-          e.preventDefault();e.stopImmediatePropagation();landing('#diiip');return;
+          e.preventDefault();e.stopImmediatePropagation();landing('#diiip');document.getElementById('drawer')?.classList.remove('open');return;
         }
         if(target.matches('a[href="#kai"]')){
-          e.preventDefault();e.stopImmediatePropagation();landing('#kai');return;
+          e.preventDefault();e.stopImmediatePropagation();landing('#kai');document.getElementById('drawer')?.classList.remove('open');return;
         }
       },true);
     })();
