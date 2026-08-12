@@ -3586,7 +3586,22 @@
           document.getElementById('drawer')?.classList.remove('open');
           return;
         }
-        if(target.id==='heroTreatmentBtn' || target.id==='headerTreatmentLink' || target.id==='drawerTreatmentLink' || target.id==='startSessionTreatment'){
+        if(target.id==='drawerTreatmentLink'){
+          e.preventDefault();e.stopImmediatePropagation();
+          const openTreatment=()=>{
+            if(typeof setTab==='function')setTab('treatment');
+            requestAnimationFrame(()=>landing('#treatmentPane'));
+          };
+          if(typeof setSession==='function' && currentSession!==1){
+            setSession(1);
+            requestAnimationFrame(openTreatment);
+          }else{
+            openTreatment();
+          }
+          document.getElementById('drawer')?.classList.remove('open');
+          return;
+        }
+        if(target.id==='heroTreatmentBtn' || target.id==='headerTreatmentLink' || target.id==='startSessionTreatment'){
           e.preventDefault();e.stopImmediatePropagation();
           if(typeof setTab==='function')setTab('treatment');
           requestAnimationFrame(()=>landing('#treatmentPane'));
